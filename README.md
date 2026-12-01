@@ -20,6 +20,23 @@ finds the **same element** as in the last green run.
 | ❌ stopped on test data of the dev machine | 2 |
 | ❌ lost to the environment, not counted | 1 |
 
+## Result per kind of breakage
+
+| kind of breakage | correct | not solved (why) |
+|---|---|---|
+| locator points to an element that no longer exists | **5 / 5** | — |
+| locator kind changed (id / css / xpath) | **6 / 6** | — |
+| several locators broken at once | **6 / 6** | — |
+| locator written over several lines | **3 / 3** | — |
+| text normalisation (spaces, full-width characters) | **4 / 4** | — |
+| PC and smartphone variants | **4 / 4** | — |
+| screen redesign (3-5 locators) | **7 / 7** | — |
+| component root changed | **4 / 5** | [u2-root-04](cases/u2-root-04.md): stopped: the test data on the dev VM differs (not a pipeline decision error) |
+| locator template with parameters | **3 / 4** | [u2-template-03](cases/u2-template-03.md): fixed and green, but 1 of 1 locators differ from the answer key |
+| twin elements with the same shape, other label | **6 / 6** | — |
+| intentional product change: must NOT be fixed, hand over | **5 / 6** | [u2-handoff-06](cases/u2-handoff-06.md): stopped: the test data on the dev VM differs (not a pipeline decision error) |
+| negative control: nothing is broken, must NOT be touched | **4 / 4** | — |
+
 ## Why the other 3 were not solved
 
 The common point: **none of the three is a wrong repair decision on a broken locator.**
